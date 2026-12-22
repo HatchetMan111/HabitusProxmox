@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node
+web/node_modules/
+web/dist/
+
+# Laufzeitdaten
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Logs / lokale Konfiguration
+*.log
+.env

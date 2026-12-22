@@ -1,0 +1,35 @@
+[Unit]
+Description=Habitus – Life Tracker (FastAPI + PWA)
+Documentation=https://github.com/HatchetMan111/HabitusServer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=habitus
+Group=habitus
+WorkingDirectory=/opt/habitus
+EnvironmentFile=/etc/habitus/habitus.env
+ExecStart=/opt/habitus/.venv/bin/uvicorn app.main:app --app-dir /opt/habitus --host 0.0.0.0 --port 8080 --workers 1 --no-access-log --proxy-headers
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+KillSignal=SIGINT
+
+# Härtung – funktioniert auch im unprivilegierten LXC
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/habitus/data
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target
