@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  HabitusServer – Mock-Harness
+#  HabitusProxmox – Mock-Harness
 #  Testet install/habitus.sh End-to-End gegen gemockte Proxmox-Werkzeuge:
 #   - `unshare -rm` mappt den Harness-User auf root (EUID-Prüfung des Scripts)
 #   - pct/qm/pvesm/pveam/pvesh/ip/curl/openssl sind Mocks (Fake-BIN)
@@ -391,7 +391,7 @@ run_installer --help
 assert_rc 0
 assert_out "Proxmox VE One-Liner Installer"
 assert_out "--non-interactive"
-assert_out "raw.githubusercontent.com/HatchetMan111/HabitusServer/main/install/habitus.sh"
+assert_out "raw.githubusercontent.com/HatchetMan111/HabitusProxmox/main/install/habitus.sh"
 assert_no_calls "pct create"
 
 reset_state; t "Ungültige Option"
@@ -511,7 +511,7 @@ assert_calls "pct push 130"
 for c in 'pct status 130' 'pct exec 130' 'pveam update' 'pveam available --section system'; do assert_calls "$c"; done
 for other in 100 119 121; do assert_no_calls "pct stop $other"; assert_no_calls "pct destroy $other"; done
 P="$HS/pushed-setup.sh"
-for m in 'python3 -m venv' 'requirements.txt' 'npm ci --no-audit' 'npm run build' 'useradd --system' 'chmod 600 "$ENV_FILE"' 'systemctl enable' 'deploy/habitus.service' 'HABITUS_DB=' 'HABITUS_STATIC=' 'https://github.com/HatchetMan111/HabitusServer.git' 'dist/sw.js' 'dist/manifest.webmanifest' 'dist/icons/apple-touch-icon.png'; do
+for m in 'python3 -m venv' 'requirements.txt' 'npm ci --no-audit' 'npm run build' 'useradd --system' 'chmod 600 "$ENV_FILE"' 'systemctl enable' 'deploy/habitus.service' 'HABITUS_DB=' 'HABITUS_STATIC=' 'https://github.com/HatchetMan111/HabitusProxmox.git' 'dist/sw.js' 'dist/manifest.webmanifest' 'dist/icons/apple-touch-icon.png'; do
   assert_fcontains "$P" "$m"
 done
 assert_fno_contains "$P" 'systemctl enable --now habitus'

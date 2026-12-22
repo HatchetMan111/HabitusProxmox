@@ -34,7 +34,7 @@ mehrere anonyme Profile – deutschsprachig, ohne Cloud, ohne Login, offline-fä
 ## Installation (Einzeiler, auf dem Proxmox-Host als root)
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusServer/main/install/habitus.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusProxmox/main/install/habitus.sh)"
 ```
 
 Quelle: `install/habitus.sh` in diesem Repo (Raw-Link auf `main`). Kein blindes `curl | bash`:
@@ -45,7 +45,7 @@ unter dem Systemuser `habitus` und prüft die Web-UI per HTTP.
 Optionen werden hinter dem schließenden Anführungszeichen mit `--` übergeben:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusServer/main/install/habitus.sh)" -- \
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusProxmox/main/install/habitus.sh)" -- \
   --id 125 --ip 192.168.1.50/24 --gateway 192.168.1.1
 ```
 
@@ -94,12 +94,12 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusSer
 
 ```bash
 # Update über denselben veröffentlichten Einzeiler (erkennt den Container per Hostname habitus)
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusServer/main/install/habitus.sh)" -- --update
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusProxmox/main/install/habitus.sh)" -- --update
 # falls der Hostname geändert wurde:
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusServer/main/install/habitus.sh)" -- --update --id 125
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusProxmox/main/install/habitus.sh)" -- --update --id 125
 
 # Status
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusServer/main/install/habitus.sh)" -- --status
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusProxmox/main/install/habitus.sh)" -- --status
 ```
 
 Beim Update wird zuerst die SQLite-DB konsistent nach `/opt/habitus/data/backups/`

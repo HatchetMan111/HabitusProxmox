@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 #  Habitus – Proxmox VE One-Liner Installer (Community-Scripts-Stil)
-#  https://github.com/HatchetMan111/HabitusServer
+#  https://github.com/HatchetMan111/HabitusProxmox
 #
 #  Erstellt einen unprivilegierten LXC-Container (Debian 13, Fallback 12) und
 #  installiert Habitus darauf: FastAPI-Backend (Python-venv) + moderne
@@ -10,7 +10,7 @@
 #  /opt/habitus/data, Konfiguration unter /etc/habitus/habitus.env (0600).
 #
 #  Aufruf auf dem Proxmox-Host als root:
-#    bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusServer/main/install/habitus.sh)"
+#    bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusProxmox/main/install/habitus.sh)"
 #
 #  Mit Optionen (direkt hinter dem schließenden Anführungszeichen):
 #    bash -c "$(curl -fsSL .../install/habitus.sh)" -- --id 125 --ip 192.168.1.50/24 \
@@ -44,7 +44,7 @@ DEFAULT_HOSTNAME="habitus"
 DEFAULT_OS="debian"
 DEFAULT_OS_VERSION="13"     # Fallback 12, falls 13 nicht verfügbar
 
-ONE_LINER='bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusServer/main/install/habitus.sh)"'
+ONE_LINER='bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/HabitusProxmox/main/install/habitus.sh)"'
 
 # ── Zustand (per Umgebungsvariable vorbelegbar) ─────────────────────────────
 CTID="${CTID:-}"
@@ -561,7 +561,7 @@ APP_DIR="/opt/habitus"
 DATA_DIR="/opt/habitus/data"
 ENV_DIR="/etc/habitus"
 ENV_FILE="/etc/habitus/habitus.env"
-REPO_URL="https://github.com/HatchetMan111/HabitusServer.git"
+REPO_URL="https://github.com/HatchetMan111/HabitusProxmox.git"
 BRANCH="main"
 
 log() { printf '[setup] %s\n' "$*"; }

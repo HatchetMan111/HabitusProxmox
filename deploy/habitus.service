@@ -1,6 +1,6 @@
 [Unit]
 Description=Habitus – Life Tracker (FastAPI + PWA)
-Documentation=https://github.com/HatchetMan111/HabitusServer
+Documentation=https://github.com/HatchetMan111/HabitusProxmox
 After=network-online.target
 Wants=network-online.target
 
