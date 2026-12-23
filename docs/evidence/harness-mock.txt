@@ -1,0 +1,208 @@
+  ✔ Syntax & statische Pflichtmuster – bash -n
+  ✔ Syntax & statische Pflichtmuster – shellcheck -S warning
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: set -Eeuo pipefail
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: pct create
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: --unprivileged
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: --features "nesting=1,keyctl=1"
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: --onboot 1
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: no-cache
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: pveam available --section system
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: lvmthin
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: FEHLER ====
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: journalctl -u
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: systemctl is-active
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: --update
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: --status
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: --non-interactive
+  ✔ Syntax & statische Pflichtmuster – Skript enthält: --debug
+  ✔ --help – exit=0
+  ✔ --help – Ausgabe enthält: Proxmox VE One-Liner Installer
+  ✔ --help – Ausgabe enthält: --non-interactive
+  ✔ --help – Ausgabe enthält: raw.githubusercontent.com/HatchetMan111/HabitusProxmox/main/install/habitus.sh
+  ✔ --help – Call nicht vorhanden (korrekt): pct create
+  ✔ Ungültige Option – exit=1
+  ✔ Ungültige Option – Ausgabe enthält: Unbekannte Option
+  ✔ Statische IP ohne Gateway – exit=1
+  ✔ Statische IP ohne Gateway – Ausgabe enthält: wird --gateway benötigt
+  ✔ Ungültiger Hostname – exit=1
+  ✔ Ungültiger Hostname – Ausgabe enthält: Ungültiger Hostname
+  ✔ Ungültige Disk – exit=1
+  ✔ Ungültige Disk – Ausgabe enthält: Disk muss
+  ✔ Bereits belegte CT-ID (pct) – exit=1
+  ✔ Bereits belegte CT-ID (pct) – Ausgabe enthält: bereits belegt
+  ✔ Bereits belegte CT-ID (pct) – Call nicht vorhanden (korrekt): pct create
+  ✔ Bereits belegte VM-ID (qm) – exit=1
+  ✔ Bereits belegte VM-ID (qm) – Ausgabe enthält: bereits belegt
+  ✔ Bereits belegte VM-ID (qm) – Call nicht vorhanden (korrekt): pct create
+  ✔ Unbekannter Storage – exit=1
+  ✔ Unbekannter Storage – Ausgabe enthält: existiert nicht oder unterstützt kein rootdir
+  ✔ Unbekannter Storage – Call nicht vorhanden (korrekt): pct create
+  ✔ Storage: Thin-Pool mit zu wenig Reserve → dir/local – exit=0
+  ✔ Storage: Thin-Pool mit zu wenig Reserve → dir/local – Ausgabe enthält: Storage automatisch gewählt: local
+  ✔ Storage: Thin-Pool mit zu wenig Reserve → dir/local – Ausgabe enthält: Thin-Pool
+  ✔ Storage: Thin-Pool mit zu wenig Reserve → dir/local – Call geloggt: pct create
+  ✔ Storage: Thin-Pool mit zu wenig Reserve → dir/local – rootfs local:4
+  ✔ Storage: Thin-Pool mit zu wenig Reserve → dir/local – Thin-Pool nicht gewählt
+  ✔ Storage: Thin-Pool mit genug Reserve → lvmthin zuerst – exit=0
+  ✔ Storage: Thin-Pool mit genug Reserve → lvmthin zuerst – Ausgabe enthält: Storage automatisch gewählt: local-lvm
+  ✔ Storage: Thin-Pool mit genug Reserve → lvmthin zuerst – rootfs local-lvm:4
+  ✔ Storage: nirgends genug Platz → Abbruch vor pct create – exit=1
+  ✔ Storage: nirgends genug Platz → Abbruch vor pct create – Ausgabe enthält: Kein Storage hat genug freien Platz
+  ✔ Storage: nirgends genug Platz → Abbruch vor pct create – Call nicht vorhanden (korrekt): pct create
+  ✔ Storage: explizit vorgegeben – exit=0
+  ✔ Storage: explizit vorgegeben – Ausgabe enthält: explizit vorgegeben
+  ✔ Storage: explizit vorgegeben – rootfs local-lvm:4 (explizit)
+  ✔ Template: vorhandenes Debian 13 bevorzugt – exit=0
+  ✔ Template: vorhandenes Debian 13 bevorzugt – Call nicht vorhanden (korrekt): pveam download
+  ✔ Template: vorhandenes Debian 13 bevorzugt – nutzt Debian-13-Template
+  ✔ Template: Download wenn nicht vorhanden – exit=0
+  ✔ Template: Download wenn nicht vorhanden – Call geloggt: pveam download local debian-13-standard_13.6-1_amd64.tar.zst
+  ✔ Template: Download wenn nicht vorhanden – Ausgabe enthält: Template bereit: local:vztmpl/debian-13-standard_13.6-1_amd64.tar.zst
+  ✔ Template: Download wenn nicht vorhanden – Ausgabe enthält nicht (korrekt): arm64
+  ✔ Template: fremde Architektur (arm64) wird ignoriert – exit=0
+  ✔ Template: fremde Architektur (arm64) wird ignoriert – Ausgabe enthält: Host-Architektur: amd64
+  ✔ Template: fremde Architektur (arm64) wird ignoriert – Ausgabe enthält: Template: debian-13-standard_13.6-1_amd64.tar.zst
+  ✔ Template: fremde Architektur (arm64) wird ignoriert – Call nicht vorhanden (korrekt): arm64
+  ✔ Template: fremde Architektur (arm64) wird ignoriert – kein arm64 verwendet
+  ✔ Template: nur fremde Architektur verfügbar → Abbruch – exit=1
+  ✔ Template: nur fremde Architektur verfügbar → Abbruch – Ausgabe enthält: für Architektur amd64 verfügbar
+  ✔ Template: nur fremde Architektur verfügbar → Abbruch – Call nicht vorhanden (korrekt): pct create
+  ✔ Template: Fallback auf Debian 12 – exit=0
+  ✔ Template: Fallback auf Debian 12 – Ausgabe enthält: Template: debian-12-standard_12.12-1_amd64.tar.zst
+  ✔ Template: Fallback auf Debian 12 – Call nicht vorhanden (korrekt): debian-13-standard
+  ✔ Install happy path (explizite ID) – exit=0
+  ✔ Install happy path (explizite ID) – pct create: --hostname habitus
+  ✔ Install happy path (explizite ID) – pct create: --cores 2
+  ✔ Install happy path (explizite ID) – pct create: --memory 2048
+  ✔ Install happy path (explizite ID) – pct create: --swap 2048
+  ✔ Install happy path (explizite ID) – pct create: --unprivileged 1
+  ✔ Install happy path (explizite ID) – pct create: --onboot 1
+  ✔ Install happy path (explizite ID) – pct create: --start 1
+  ✔ Install happy path (explizite ID) – pct create: --ostype debian
+  ✔ Install happy path (explizite ID) – pct create: --features nesting=1,keyctl=1
+  ✔ Install happy path (explizite ID) – pct create: --net0 name=eth0,bridge=vmbr0,ip=dhcp
+  ✔ Install happy path (explizite ID) – pct create: --password <mock-pass>
+  ✔ Install happy path (explizite ID) – Ausgabe enthält: http://10.120.5.42:8080
+  ✔ Install happy path (explizite ID) – Ausgabe enthält: <mock-pass>
+  ✔ Install happy path (explizite ID) – Ausgabe enthält: Ressourcen   : 2 vCPU, 2048 MB RAM, 4 GB Disk (Storage: local)
+  ✔ Install happy path (explizite ID) – Ausgabe enthält: Verifikation bestanden
+  ✔ Install happy path (explizite ID) – Ausgabe enthält: Service habitus ist aktiv
+  ✔ Install happy path (explizite ID) – Ausgabe enthält: Health-Check /health: {"status":"ok","app":"habitus"
+  ✔ Install happy path (explizite ID) – Ausgabe enthält: Cache-Control sw.js: no-cache, no-store, must-revalidate
+  ✔ Install happy path (explizite ID) – Ausgabe enthält: Cache-Control manifest.webmanifest: no-cache, no-store, must-revalidate
+  ✔ Install happy path (explizite ID) – Ausgabe enthält: Manifest enthält display=standalone, start_url=/, maskable Icon
+  ✔ Install happy path (explizite ID) – Call geloggt: pct push 130
+  ✔ Install happy path (explizite ID) – Call geloggt: pct status 130
+  ✔ Install happy path (explizite ID) – Call geloggt: pct exec 130
+  ✔ Install happy path (explizite ID) – Call geloggt: pveam update
+  ✔ Install happy path (explizite ID) – Call geloggt: pveam available --section system
+  ✔ Install happy path (explizite ID) – Call nicht vorhanden (korrekt): pct stop 100
+  ✔ Install happy path (explizite ID) – Call nicht vorhanden (korrekt): pct destroy 100
+  ✔ Install happy path (explizite ID) – Call nicht vorhanden (korrekt): pct stop 119
+  ✔ Install happy path (explizite ID) – Call nicht vorhanden (korrekt): pct destroy 119
+  ✔ Install happy path (explizite ID) – Call nicht vorhanden (korrekt): pct stop 121
+  ✔ Install happy path (explizite ID) – Call nicht vorhanden (korrekt): pct destroy 121
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: python3 -m venv
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: requirements.txt
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: npm ci --no-audit
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: npm run build
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: useradd --system
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: chmod 600 "$ENV_FILE"
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: systemctl enable
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: deploy/habitus.service
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: HABITUS_DB=
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: HABITUS_STATIC=
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: https://github.com/HatchetMan111/HabitusProxmox.git
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: dist/sw.js
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: dist/manifest.webmanifest
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: dist/icons/apple-touch-icon.png
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält nicht (korrekt): systemctl enable --now habitus
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: chown root:root "$ENV_FILE"
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: systemctl restart habitus
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: useradd --system --home-dir "$DATA_DIR" --no-create-home --shell /usr/sbin/nologin "$APP_USER"
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: git -c safe.directory="$APP_DIR" -C "$APP_DIR" fetch --depth 1 origin "$BRANCH"
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: git -c safe.directory="$APP_DIR" -C "$APP_DIR" reset --hard "origin/${BRANCH}"
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: rm -rf node_modules /root/.npm
+  ✔ Install happy path (explizite ID) – pushed-setup.sh enthält: chmod 750 "$DATA_DIR"
+  ✔ Install: Auto-CTID via pvesh nextid – exit=0
+  ✔ Install: Auto-CTID via pvesh nextid – Ausgabe enthält: Nächste freie Container-ID: 125
+  ✔ Install: Auto-CTID via pvesh nextid – Call geloggt: pct create 125
+  ✔ Install: Auto-CTID via pvesh nextid – Ausgabe enthält: Container-ID : 125
+  ✔ Install: Umgebungsvariablen (CTID/CPU/RAM/DISK) – exit=0
+  ✔ Install: Umgebungsvariablen (CTID/CPU/RAM/DISK) – Call geloggt: pct create 131
+  ✔ Install: Umgebungsvariablen (CTID/CPU/RAM/DISK) – Ausgabe enthält: Ressourcen   : 4 vCPU, 4096 MB RAM, 8 GB Disk
+  ✔ Install: Umgebungsvariablen (CTID/CPU/RAM/DISK) – Call nicht vorhanden (korrekt): pct create 125
+  ✔ Install: statische IP + Gateway + Root-Passwort – exit=0
+  ✔ Install: statische IP + Gateway + Root-Passwort – net0 statisch
+  ✔ Install: statische IP + Gateway + Root-Passwort – Ausgabe enthält: MeinPasswort123
+  ✔ Install: statische IP + Gateway + Root-Passwort – Ausgabe enthält: Hostname     : habitus-test
+  ✔ Install: statische IP + Gateway + Root-Passwort – Ausgabe enthält: 3 vCPU, 3072 MB RAM, 6 GB Disk
+  ✔ Install: statische IP + Gateway + Root-Passwort – Call geloggt: pct create 130
+  ✔ Verify: Service inaktiv → Exit 1 + Diagnose – exit=1
+  ✔ Verify: Service inaktiv → Exit 1 + Diagnose – Ausgabe enthält: Service habitus ist NICHT aktiv
+  ✔ Verify: Service inaktiv → Exit 1 + Diagnose – Ausgabe enthält: Installation unvollständig
+  ✔ Verify: Service inaktiv → Exit 1 + Diagnose – Ausgabe enthält: Diagnose
+  ✔ Verify: Service inaktiv → Exit 1 + Diagnose – Call geloggt: systemctl status habitus --no-pager -l
+  ✔ Verify: Service inaktiv → Exit 1 + Diagnose – Call geloggt: journalctl -u habitus -n 60 --no-pager
+  ✔ Verify: Health falsch – exit=1
+  ✔ Verify: Health falsch – Ausgabe enthält: Health-Check /health fehlgeschlagen
+  ✔ Verify: Health falsch – Ausgabe enthält: Health-Check /health fehlgeschlagen: <keine Antwort>
+  ✔ Verify: Maskable-Icon fehlt im Manifest – exit=1
+  ✔ Verify: Maskable-Icon fehlt im Manifest – Ausgabe enthält: Manifest wirkt unvollständig
+  ✔ Verify: sw.js ohne no-cache – exit=1
+  ✔ Verify: sw.js ohne no-cache – Ausgabe enthält: sw.js wird ohne no-cache ausgeliefert
+  ✔ Verify: Manifest ohne no-cache – exit=1
+  ✔ Verify: Manifest ohne no-cache – Ausgabe enthält: manifest.webmanifest wird ohne no-cache ausgeliefert
+  ✔ Verify: Icon 404 – exit=1
+  ✔ Verify: Icon 404 – Ausgabe enthält: /icons/icon-512.png
+  ✔ Setup-Fehler im Container → FEHLER-Block – exit=1
+  ✔ Setup-Fehler im Container → FEHLER-Block – Ausgabe enthält: FEHLER ====================
+  ✔ Setup-Fehler im Container → FEHLER-Block – Ausgabe enthält: Phase     : App-Installation
+  ✔ Setup-Fehler im Container → FEHLER-Block – Ausgabe enthält: Exit-Code : 1
+  ✔ Setup-Fehler im Container → FEHLER-Block – Ausgabe enthält: Container 130 wurde NICHT gelöscht
+  ✔ Setup-Fehler im Container → FEHLER-Block – Ausgabe enthält: npm run build – mock
+  ✔ Setup-Fehler mit --debug (Trace) – exit=0
+  ✔ Setup-Fehler mit --debug (Trace) – Ausgabe enthält: + msg_ok
+  ✔ Setup-Fehler mit --debug (Trace) – Ausgabe enthält: Verifikation bestanden
+  ✔ Update: per --id, startet gestoppten CT, Backup, Setup, Verify – exit=0
+  ✔ Update: per --id, startet gestoppten CT, Backup, Setup, Verify – Ausgabe enthält: Starte gestoppten Container 130
+  ✔ Update: per --id, startet gestoppten CT, Backup, Setup, Verify – Call geloggt: pct start 130
+  ✔ Update: per --id, startet gestoppten CT, Backup, Setup, Verify – Ausgabe enthält: DB-Backup: /opt/habitus/data/backups/habitus-mock.db
+  ✔ Update: per --id, startet gestoppten CT, Backup, Setup, Verify – Ausgabe enthält: Datenbank gesichert
+  ✔ Update: per --id, startet gestoppten CT, Backup, Setup, Verify – Ausgabe enthält: Setup-Skript erfolgreich abgeschlossen
+  ✔ Update: per --id, startet gestoppten CT, Backup, Setup, Verify – Ausgabe enthält: Verifikation bestanden
+  ✔ Update: per --id, startet gestoppten CT, Backup, Setup, Verify – Call nicht vorhanden (korrekt): pct create
+  ✔ Update: per --id, startet gestoppten CT, Backup, Setup, Verify – Setup erneut gepusht
+  ✔ Update: Auto-Erkennung per Hostname – exit=0
+  ✔ Update: Auto-Erkennung per Hostname – Ausgabe enthält: Container automatisch erkannt: CT 130 (Hostname habitus)
+  ✔ Update: Auto-Erkennung per Hostname – Call nicht vorhanden (korrekt): pct start
+  ✔ Update: Auto-Erkennung per Hostname – Call nicht vorhanden (korrekt): pct create
+  ✔ Update: Auto-Erkennung per Hostname – Backup lief
+  ✔ Update: kein Container mit Hostname habitus → Fehler – exit=1
+  ✔ Update: kein Container mit Hostname habitus → Fehler – Ausgabe enthält: Kein Container mit Hostname 'habitus' gefunden
+  ✔ Update: CT existiert, aber keine Habitus-Installation – exit=1
+  ✔ Update: CT existiert, aber keine Habitus-Installation – Ausgabe enthält: keine Habitus-Installation unter /opt/habitus
+  ✔ Update: ohne vorhandene DB kein Backup nötig – exit=0
+  ✔ Update: ohne vorhandene DB kein Backup nötig – Ausgabe enthält: Noch keine Datenbank vorhanden
+  ✔ Update: ohne vorhandene DB kein Backup nötig – Call nicht vorhanden (korrekt): python3 -
+  ✔ Status: laufender CT – exit=0
+  ✔ Status: laufender CT – Ausgabe enthält: Habitus – Status (CT 130)
+  ✔ Status: laufender CT – Ausgabe enthält: hostname: habitus
+  ✔ Status: laufender CT – Ausgabe enthält: onboot: 1
+  ✔ Status: laufender CT – Ausgabe enthält: unprivileged: 1
+  ✔ Status: laufender CT – Ausgabe enthält: Service    : active
+  ✔ Status: laufender CT – Ausgabe enthält: Autostart  : enabled
+  ✔ Status: laufender CT – Ausgabe enthält: Version    : abc1234
+  ✔ Status: laufender CT – Ausgabe enthält: Datenbank  : 12K
+  ✔ Status: laufender CT – Ausgabe enthält: Backups    : 2
+  ✔ Status: laufender CT – Ausgabe enthält: Web-UI     : http://10.120.5.42:8080
+  ✔ Status: laufender CT – Ausgabe enthält: Health     : {"status":"ok","app":"habitus"
+  ✔ Status: laufender CT – Call nicht vorhanden (korrekt): pct create
+  ✔ Status: gestoppter CT (Hinweis, kein Fehler) – exit=0
+  ✔ Status: gestoppter CT (Hinweis, kein Fehler) – Ausgabe enthält: Container 130 ist gestoppt
+  ✔ Status: unbekannter CT – exit=1
+  ✔ Status: unbekannter CT – Ausgabe enthält: Container 130 existiert nicht
+
+════════════════════════════════════════════
+  ERGEBNIS: 204 bestanden, 0 fehlgeschlagen
+════════════════════════════════════════════

@@ -178,7 +178,7 @@ pvesm status --content rootdir
   (Thin-Pool-Reserve), Template-Wahl (Debian 13/12, Download, **architektur-bewusst**
   amd64/arm64), `pct create`-Argumente (unprivileged, `nesting=1,keyctl=1`, `onboot=1`),
   Verifikationsfehler, Fehlerkette, `--update` (Backup + Auto-Erkennung), `--status`,
-  Validierung. Log: [`docs/evidence/harness-mock.log`](docs/evidence/harness-mock.log).
+  Validierung. Log: [`docs/evidence/harness-mock.txt`](docs/evidence/harness-mock.txt).
 - **UI-Check** (`python3 web/scripts/check_ui.py --base http://127.0.0.1:8080 --flows --pwa`):
   320/360/375/390/414/430/768/1024/1280/1440/1920 px × 5 Routen ohne Überläufe,
   alle Touch-Ziele ≥ 40 px, Inputs ≥ 16 px, Flows (Stimmung, Gewohnheit, Notiz mit Tags,
@@ -232,7 +232,7 @@ pvesm status --content rootdir
   (Export-Vergleich, nur `exportedAt`-Zeitstempel anders); DB-SHA-256
   `ec854cf8708a02…1552c97` vor und nach dem Update gleich.
 - **UI-Check live** via SSH-Tunnel `ssh -L 18080:10.120.1.153:8080 root@10.120.1.11` →
-  `http://localhost:18080` (Log: [`docs/evidence/ui-check-live.log`](docs/evidence/ui-check-live.log)):
+  `http://localhost:18080` (Log: [`docs/evidence/ui-check-live.txt`](docs/evidence/ui-check-live.txt)):
   - 11 Breiten (320/360/375/390/414/430/768/1024/1280/1440/1920 px) × 5 Routen
     (`/`, `/verlauf`, `/gewohnheiten`, `/statistik`, `/profil`): alle `OK` –
     `scrollWidth == innerWidth`, `off=0` (keine Überläufer), `small=0` (Touch-Ziele ≥ 40 px),
