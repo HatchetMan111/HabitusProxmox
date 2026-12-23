@@ -174,10 +174,11 @@ pvesm status --content rootdir
 
 - **Community-Script-Check** (2026-12-22): kein offizielles Script vorhanden –
   `https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/habitus.sh` → HTTP 404.
-- **Mock-Harness** (`bash harness/run.sh`, 195 Prüfungen): alle grün – u. a. Storage-Wahl
-  (Thin-Pool-Reserve), Template-Wahl (Debian 13/12, Download), `pct create`-Argumente
-  (unprivileged, `nesting=1,keyctl=1`, `onboot=1`), Verifikationsfehler, Fehlerkette,
-  `--update` (Backup + Auto-Erkennung), `--status`, Validierung.
+- **Mock-Harness** (`bash harness/run.sh`, 204 Prüfungen): alle grün – u. a. Storage-Wahl
+  (Thin-Pool-Reserve), Template-Wahl (Debian 13/12, Download, **architektur-bewusst**
+  amd64/arm64), `pct create`-Argumente (unprivileged, `nesting=1,keyctl=1`, `onboot=1`),
+  Verifikationsfehler, Fehlerkette, `--update` (Backup + Auto-Erkennung), `--status`,
+  Validierung. Log: [`docs/evidence/harness-mock.log`](docs/evidence/harness-mock.log).
 - **UI-Check** (`python3 web/scripts/check_ui.py --base http://127.0.0.1:8080 --flows --pwa`):
   320/360/375/390/414/430/768/1024/1280/1440/1920 px × 5 Routen ohne Überläufe,
   alle Touch-Ziele ≥ 40 px, Inputs ≥ 16 px, Flows (Stimmung, Gewohnheit, Notiz mit Tags,
@@ -186,11 +187,83 @@ pvesm status --content rootdir
   Offline-Reload mit gecachtem Stand) grün.
 - **Live-Test auf Proxmox VE** (siehe unten).
 
-### Live-Test
+### Live-Test auf ProxSmartHome (bestanden)
 
-> ⏳ Wird nach dem Live-Test über den veröffentlichten Raw-One-Liner auf ProxSmartHome
-> (PVE 9.1) mit Datum, Commit, CT-ID, IP, Exit-Codes, Reboot-/Update-Ergebnis, UI-Check
-> und PWA-Status ergänzt.
+**Real auf Proxmox VE 9.1.1 getestet am 2026-12-23 (UTC), Host `ProxSmartHome` `10.120.1.11`
+(`pve-manager/9.1.1/42db4a6cf33dac83`, Kernel `6.17.2-2-pve`, Architektur `amd64`):**
+
+- **Getesteter Commit:** `309b2ec31822047f104a94503ef75488f82c1ab2` (GitHub `main`),
+  veröffentlichter Raw-Link `install/habitus.sh` → HTTP `200`,
+  SHA-256 `26146a83e4bbd9d2f8d8c672c8a0bf88b91a1a20d929118b90658adfaf8c1577`.
+- **Erstinstallation über den veröffentlichten One-Liner** (exakt der Befehl oben mit
+  `-- --non-interactive`): **Exit 0**. Ausgabe u. a.:
+  - Storage automatisch gewählt: `local-lvm` (Thin-Pool, 43.8 GB frei, 25-%-Mindestreserve
+    nach Abzug der 4-GB-Disk eingehalten; bei zu wenig Reserve wäre `local` gewählt worden).
+  - Template: `debian-13-standard_13.6-1_amd64.tar.zst` (architektur-bewusst; bereits auf
+    `local` vorhanden).
+  - **CT 113**, Hostname `habitus`, **IP `10.120.1.153`**, Port `8080`,
+    **2 vCPU, 2048 MB RAM, 4 GB Disk**, Storage `local-lvm`.
+- **`pct config 113`:** `unprivileged: 1`, `onboot: 1`, `features: nesting=1,keyctl=1`,
+  `cores: 2`, `memory: 2048`, `swap: 2048`, `ostype: debian`,
+  `rootfs: local-lvm:vm-113-disk-0,size=4G`,
+  `net0: name=eth0,bridge=vmbr0,...,ip=dhcp,type=veth`, `arch: amd64`.
+- **Dienst:** `systemctl is-active habitus` = `active`, `is-enabled` = `enabled`;
+  Prozess läuft als `habitus` (`/opt/habitus/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8080`),
+  Unit mit `ProtectSystem=strict`, `NoNewPrivileges=yes`, `Restart=always`, `User=habitus`.
+- **Rechte:** `/etc/habitus/habitus.env` = `600 root:root`; `/opt/habitus/data` =
+  `750 habitus:habitus`; Code/`dist` unter `/opt/habitus` gehört `root:root` (nicht vom Dienst
+  beschreibbar). `/api/profiles` erreichbar.
+- **HTTP-Checks vom Host** (`http://10.120.1.153:8080`):
+  `/` `200 text/html` · `/health` `200 application/json`
+  (`{"status":"ok","app":"habitus","version":"1.0.0",...}`) · `/manifest.webmanifest`
+  `200 application/manifest+json` · `/sw.js` `200 application/javascript` ·
+  `/icons/icon-192.png`, `/icons/icon-512.png`, `/icons/icon-maskable-512.png`,
+  `/icons/apple-touch-icon.png` `200 image/png` · `/favicon.svg` `200 image/svg+xml` ·
+  `/api/profiles` `200 application/json`. `sw.js` und Manifest mit
+  `Cache-Control: no-cache, no-store, must-revalidate`.
+- **Reboot-Test:** `pct reboot 113` → Container wieder `running`, neuer Boot
+  `2026-12-23 07:59:12 UTC`, `habitus` wieder `active` (Start `07:59:15 UTC`),
+  `/health` wieder `200`, IP unverändert `10.120.1.153`, `onboot: 1`.
+- **Update-Test:** derselbe veröffentlichte One-Liner mit `-- --update` → **Exit 0**,
+  Container automatisch per Hostname `habitus` erkannt (`CT 113`), DB-Backup
+  `/opt/habitus/data/backups/habitus-20261223-075819.db` (86 KB) angelegt, Code auf
+  `309b2ec` aktualisiert, Frontend neu gebaut, Service neu gestartet, Verifikation bestanden.
+  Testprofil mit 3 Aktivitäten + 1 Notiz + 7 Gewohnheiten war vorher/nachher identisch
+  (Export-Vergleich, nur `exportedAt`-Zeitstempel anders); DB-SHA-256
+  `ec854cf8708a02…1552c97` vor und nach dem Update gleich.
+- **UI-Check live** via SSH-Tunnel `ssh -L 18080:10.120.1.153:8080 root@10.120.1.11` →
+  `http://localhost:18080` (Log: [`docs/evidence/ui-check-live.log`](docs/evidence/ui-check-live.log)):
+  - 11 Breiten (320/360/375/390/414/430/768/1024/1280/1440/1920 px) × 5 Routen
+    (`/`, `/verlauf`, `/gewohnheiten`, `/statistik`, `/profil`): alle `OK` –
+    `scrollWidth == innerWidth`, `off=0` (keine Überläufer), `small=0` (Touch-Ziele ≥ 40 px),
+    `fonts=0` (Inputs ≥ 16 px).
+  - Bedien-Flows grün: Emotion gespeichert, Gewohnheit abgehakt, Notiz mit Tags gespeichert,
+    Verlauf 3 Einträge/1 Notiz, Gewohnheit angelegt → Detail → umbenannt → gelöscht,
+    Statistik 4 Karten + 84 Heatmap-Zellen, Dunkelmodus, JSON-Export, Profil angelegt,
+    gewechselt, umbenannt und aufgeräumt; 0 Konsolenfehler.
+  - PWA: Manifest `200` mit `display: standalone`, `start_url: /`, Theme-Farbe, Icons
+    192×192/512×512 + maskable 512×512 (natürliche Bildgrößen geprüft), Apple-Touch-Icon
+    180×180, Service Worker `ready`/`active` mit Controller, Cache `habitus-v1` (11 URLs),
+    Offline-Reload zeigt App-Shell + Banner „Offline – du siehst den zuletzt geladenen
+    Stand.“ + gecachte Notiz.
+- **Screenshots live:** [Home 320](docs/screenshots/live-home-320.png) ·
+  [Home 390](docs/screenshots/live-home-390.png) ·
+  [Home 768](docs/screenshots/live-home-768.png) ·
+  [Home 1440](docs/screenshots/live-home-1440.png) ·
+  [Gewohnheiten 1440](docs/screenshots/live-gewohnheiten-1440.png) ·
+  [Statistik 1440](docs/screenshots/live-statistik-1440.png) ·
+  [Profil dunkel 390](docs/screenshots/live-flow-profil-dark-390.png) ·
+  [PWA offline 390](docs/screenshots/live-pwa-offline-390.png).
+- **PWA-Status:** Bausteine vollständig vorhanden und über `localhost` (SSH-Tunnel) inklusive
+  Service Worker und Offline-Reload getestet. Über `http://10.120.1.153:8080` im LAN ist die
+  App normal nutzbar; echte PWA-Installierbarkeit (Service Worker/Install-Prompt) gibt es
+  browsersseitig nur im Secure Context (HTTPS-Reverse-Proxy oder `localhost`-Tunnel).
+- **Aufräumen:** Der fehlgeschlagene erste Versuch (falsches arm64-Template auf amd64-Host,
+  Ursache in `309b2ec` behoben) hatte den Container automatisch zurückgerollt und das
+  arm64-Template geladen; dieses eine eigene Template wurde wieder entfernt. Fremde CTs/VMs
+  wurden nicht angefasst. Der Live-Container **CT 113** bleibt als Instanz laufen; die
+  Testdaten aus dem UI-Check wurden entfernt, sodass beim ersten Öffnen ein frisches Profil
+  „Gast“ entsteht. Entfernen bei Bedarf: `pct stop 113 && pct destroy 113 --purge`.
 
 ## Projektstruktur
 
