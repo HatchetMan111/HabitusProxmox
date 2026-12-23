@@ -356,7 +356,9 @@ local-lvm     lvmthin     active       104857600        89400000        15457600
 T
   # (nur Datenzeilen – der Header kommt aus dem Mock)
   cat > "$HS/available_templates.txt" <<'T'
+system          debian-13-standard_13.6-1_arm64.tar.zst
 system          debian-13-standard_13.6-1_amd64.tar.zst
+system          debian-12-standard_12.12-1_arm64.tar.zst
 system          debian-12-standard_12.12-1_amd64.tar.zst
 T
   echo "local:vztmpl/debian-13-standard_13.6-1_amd64.tar.zst" >> "$HS/templates.txt"
@@ -480,6 +482,24 @@ run_installer --non-interactive --id 130
 assert_rc 0
 assert_calls "pveam download local debian-13-standard_13.6-1_amd64.tar.zst"
 assert_out "Template bereit: local:vztmpl/debian-13-standard_13.6-1_amd64.tar.zst"
+assert_no_out "arm64"
+
+reset_state; : > "$HS/templates.txt"; t "Template: fremde Architektur (arm64) wird ignoriert"
+run_installer --non-interactive --id 130
+assert_rc 0
+assert_out "Host-Architektur: amd64"
+assert_out "Template: debian-13-standard_13.6-1_amd64.tar.zst"
+assert_no_calls "arm64"
+if grep -q 'arm64' "$CUR_DIR/out.log"; then fail "arm64 in Ausgabe/Calls aufgetaucht"; else pass "kein arm64 verwendet"; fi
+
+reset_state; : > "$HS/templates.txt"; cat > "$HS/available_templates.txt" <<'T'
+system          debian-13-standard_13.6-1_arm64.tar.zst
+T
+t "Template: nur fremde Architektur verfügbar → Abbruch"
+run_installer --non-interactive --id 130
+assert_rc 1
+assert_out "für Architektur amd64 verfügbar"
+assert_no_calls "pct create"
 
 reset_state; : > "$HS/templates.txt"; cat > "$HS/available_templates.txt" <<'T'
 system          debian-12-standard_12.12-1_amd64.tar.zst

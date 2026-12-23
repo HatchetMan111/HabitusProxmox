@@ -448,15 +448,28 @@ select_template() {
   msg_info "Aktualisiere Template-Liste (pveam update)"
   pveam update >/dev/null 2>&1 || msg_warn "pveam update fehlgeschlagen – nutze vorhandene Template-Liste."
 
-  local ver tpl="" vol
+  # Architektur des Hosts ermitteln – pveam listet amd64 und arm64, ein falsches
+  # Template (z. B. arm64 auf x86_64) lässt den Container nicht starten.
+  local ver tpl="" vol arch=""
+  arch=$(dpkg --print-architecture 2>/dev/null || true)
+  if [[ -z "$arch" ]]; then
+    case "$(uname -m)" in
+      x86_64) arch="amd64" ;;
+      aarch64|arm64) arch="arm64" ;;
+    esac
+  fi
+  [[ -n "$arch" ]] || die "Host-Architektur konnte nicht ermittelt werden (dpkg/uname)."
+  msg_info "Host-Architektur: ${arch}"
+
   for ver in "$DEFAULT_OS_VERSION" 12 11; do
     tpl=$(pveam available --section system 2>/dev/null \
-      | awk -v p="^${DEFAULT_OS}-${ver}-standard_" '$2 ~ p {print $2}' \
+      | awk -v os="$DEFAULT_OS" -v ver="$ver" -v arch="$arch" \
+          'index($2, os "-" ver "-standard_") == 1 && index($2, "_" arch ".tar") > 0 {print $2}' \
       | sort -V | tail -n1)
     [[ -n "$tpl" ]] && break
   done
   [[ -n "$tpl" ]] || {
-    msg_err "Kein Template ${DEFAULT_OS}-standard (13/12/11) verfügbar. Bitte pveam available prüfen."
+    msg_err "Kein Template ${DEFAULT_OS}-standard (13/12/11) für Architektur ${arch} verfügbar. Bitte pveam available prüfen."
     exit 1
   }
   msg_info "Template: ${tpl}"
